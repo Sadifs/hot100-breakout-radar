@@ -6,6 +6,8 @@ Written so that someone with no music-industry or data background can use it.
 Run:  streamlit run app.py   (pipeline.py and analysis.py write the files it reads)
 """
 import json
+import shutil
+import tempfile
 from pathlib import Path
 
 import duckdb
@@ -77,7 +79,12 @@ def data_stamp():
 
 @st.cache_resource
 def conn(stamp):
-    return duckdb.connect(str(DATA / 'hot100.duckdb'), read_only=True)
+    # DuckDB reuses an already-open database for the same path, so a running app would keep
+    # reading the old file after a refresh. Opening a per-version copy guarantees fresh data.
+    copy = Path(tempfile.gettempdir()) / f'hot100_{int(stamp)}.duckdb'
+    if not copy.exists():
+        shutil.copy2(DATA / 'hot100.duckdb', copy)
+    return duckdb.connect(str(copy), read_only=True)
 
 
 @st.cache_data
