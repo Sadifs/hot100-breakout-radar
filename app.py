@@ -69,20 +69,34 @@ st.markdown("""
 
 
 # ---------------------------------------------------------------- data access
+def data_stamp():
+    """Newest modification time of the processed data. Passing it to the cached loaders below
+    means a data refresh (new files pushed) reloads automatically instead of serving old cache."""
+    return max((p.stat().st_mtime for p in DATA.iterdir() if p.is_file()), default=0.0)
+
+
 @st.cache_resource
-def conn():
+def conn(stamp):
     return duckdb.connect(str(DATA / 'hot100.duckdb'), read_only=True)
 
 
 @st.cache_data
+def _query(sql, params, stamp):
+    return conn(stamp).execute(sql, params or []).df()
+
+
 def q(sql, params=None):
-    return conn().execute(sql, params or []).df()
+    return _query(sql, params, data_stamp())
 
 
 @st.cache_data
-def load_csv(name):
+def _read_csv(name, stamp):
     path = DATA / name
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def load_csv(name):
+    return _read_csv(name, data_stamp())
 
 
 # ---------------------------------------------------------------- formatting
