@@ -401,7 +401,7 @@ so those runs are joined back to the original song (same title and at least one 
 #### How the model works
 For each song that debuted outside the top 10, the model looks at its spot in week 3, how much it climbed in weeks 1
 to 3 and in week 3 alone, how many chart songs and top 10 hits its main artist had before, and whether it has a
-featured guest. It uses logistic regression, a standard statistical method for yes-or-no outcomes. It was always
+featured guest and how many artists are credited. It uses logistic regression, a standard statistical method for yes-or-no outcomes. It was always
 tested on later years than it learned from. The "Could Break Next" list uses the same method trained on 2013-2025
 songs.
 

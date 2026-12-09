@@ -1,7 +1,7 @@
 # Hot 100 Breakout Radar
 
 Which artists are breaking, and which songs could break next? An A&R-style research tool built on every weekly
-Billboard Hot 100 chart from August 1958 to November 2026.
+Billboard Hot 100 chart since August 1958.
 
 **Live app:** [hot100-breakout-radar.streamlit.app](https://hot100-breakout-radar.streamlit.app)
 
@@ -62,7 +62,7 @@ sql/breaking_now.sql        artists whose first credit came in the last 26 weeks
 sql/climbers.sql            fastest climbers on the latest chart
 analysis.py                 time-split backtests, watchlist scores, breaking-now tables
 app.py                      Streamlit app (.streamlit/config.toml sets the theme)
-tests/test_pipeline.py      credit-parser cases and database checks (pytest)
+tests/test_pipeline.py      credit-parser cases and database checks (pytest; pytest.ini sets the import path)
 ```
 
 ## Run it
