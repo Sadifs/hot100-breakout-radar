@@ -44,7 +44,7 @@ same title and a shared artist, so they are not mistaken for new debuts. Only tr
 **Other checks.** Exact duplicate rows in the source are removed, weeks are counted by chart order rather than calendar
 days, and an artist's track record counts only songs that debuted before the song being scored.
 
-Result (through the December 12, 2026 chart): 356,674 chart entries, 32,779 songs, 38,280 credits, and 8,875 artists; 4,604 songs credit two or more artists.
+Result (through the December 19, 2026 chart): 356,774 chart entries, 32,795 songs, 38,306 credits, and 8,879 artists; 4,613 songs credit two or more artists.
 
 Known limits: one-word guest names stay attached to the credit ("Drake, Don Toliver & Yebba"; for scoring, the song
 still uses Drake's track record), and duos whose members also chart solo are split ("Sonny & Cher"). Double-sided
